@@ -35,7 +35,7 @@ jobs:
           tar xzf giflib.tar.gz
           # Put our build files into the source root (next to gif_lib.h)
           cp CMakeLists.txt gif.def "giflib-${GIFLIB_VERSION}/"
-          cd giflib-${GIFLIB_VERSION} && patch -p1 < ../giflib-%VERSION%-msvc.patch
+          cd giflib-${GIFLIB_VERSION} && patch -p1 < ../giflib-${GIFLIB_VERSION}-msvc.patch
 
       - name: Configure
         run: |
