@@ -1,0 +1,34 @@
+diff --git a/dgif_lib.c b/dgif_lib.c
+index cec94c1..1ce028b 100644
+--- a/dgif_lib.c
++++ b/dgif_lib.c
+@@ -23,6 +23,12 @@ two modules will be linked.  Preserve this property!
+ #include <unistd.h>
+ #endif /* _WIN32 */
+ 
++#if defined(_MSC_VER)
++#define open _open
++#define close _close
++#define fdopen _fdopen
++#endif
++
+ #include "gif_lib.h"
+ #include "gif_lib_private.h"
+ 
+diff --git a/egif_lib.c b/egif_lib.c
+index f1141a2..1a051b2 100644
+--- a/egif_lib.c
++++ b/egif_lib.c
+@@ -24,6 +24,12 @@ two modules will be linked.  Preserve this property!
+ #endif /* _WIN32 */
+ #include <sys/stat.h>
+ 
++#if defined(_MSC_VER)
++#define open _open
++#define close _close
++#define fdopen _fdopen
++#endif
++
+ #include "gif_lib.h"
+ #include "gif_lib_private.h"
+ 
