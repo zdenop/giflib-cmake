@@ -51,15 +51,16 @@ jobs:
 
       - name: Smoke test (find_package + link)
         run: |
-          mkdir smoke && cd smoke
-          cat > CMakeLists.txt <<'EOT'
-          cmake_minimum_required(VERSION 3.15)
+          for pkg in GIF gif giflib; do
+            rm -rf smoke && mkdir smoke && cd smoke
+            cat > CMakeLists.txt <<EOT
+          cmake_minimum_required(VERSION 3.16)
           project(smoke C)
-          find_package(giflib REQUIRED CONFIG)
+          find_package($pkg REQUIRED CONFIG)
           add_executable(smoke main.c)
           target_link_libraries(smoke PRIVATE GIF::GIF)
           EOT
-          cat > main.c <<'EOT'
+            cat > main.c <<'EOT'
           #include <stdio.h>
           #include <gif_lib.h>
           int main(void) {
@@ -67,11 +68,11 @@ jobs:
               return 0;
           }
           EOT
-          cmake -B build -A ${{ matrix.arch }} -DCMAKE_PREFIX_PATH="$GITHUB_WORKSPACE/install"
-          cmake --build build --config Release
-          # DLL must be next to the exe (or on PATH) for shared builds
-          export PATH="$GITHUB_WORKSPACE/install/bin:$PATH"
-          ./build/Release/smoke.exe
+            cmake -B build -A ${{ matrix.arch }} -DCMAKE_PREFIX_PATH="$GITHUB_WORKSPACE/install"
+            cmake --build build --config Release
+            PATH="$GITHUB_WORKSPACE/install/bin:$PATH" ./build/Release/smoke.exe
+            cd ..
+          done
 
       - uses: actions/upload-artifact@v7
         with:
